@@ -13,6 +13,7 @@ import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
@@ -57,9 +58,9 @@ public final class RauftInputMethodService extends InputMethodService {
         board.setBackgroundColor(TEAL);
         addToolbar();
         addSuggestions();
-        addLetters(mode.equals("বাংলা") ? "অআইঈউঊএঐওঔ" : "1234567890", 19);
-        addLetters(mode.equals("বাংলা") ? "কখগঘঙচছজঝঞ" : "qwertyuiop", 20);
-        addLetters(mode.equals("বাংলা") ? "টঠডঢণতথদধন" : "asdfghjkl", 20);
+        addLetters(board, mode.equals("বাংলা") ? "অআইঈউঊএঐওঔ" : "1234567890", 19);
+        addLetters(board, mode.equals("বাংলা") ? "কখগঘঙচছজঝঞ" : "qwertyuiop", 20);
+        addLetters(board, mode.equals("বাংলা") ? "টঠডঢণতথদধন" : "asdfghjkl", 20);
         addLetterActions();
         addBottomRow();
         return board;
@@ -159,7 +160,7 @@ public final class RauftInputMethodService extends InputMethodService {
             return true;
         });
         backspace.setOnTouchListener((v, event) -> {
-            if (event.getAction() == KeyEvent.ACTION_UP || event.getAction() == KeyEvent.ACTION_CANCEL) {
+            if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
                 deleting = false;
                 handler.removeCallbacks(deleteLoop);
             }
