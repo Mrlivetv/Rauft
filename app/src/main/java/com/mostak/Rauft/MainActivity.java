@@ -1,7 +1,9 @@
 package com.mostak.Rauft;
 
 import android.app.Activity;
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -44,7 +46,7 @@ public final class MainActivity extends Activity {
         root.addView(title, titleParams);
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("Fast, private and made for your style");
+        subtitle.setText("Fast, private and made for your style\nEnglish • বাংলা • Banglish • Voice");
         subtitle.setTextColor(Color.rgb(166, 190, 184));
         subtitle.setTextSize(16);
         subtitle.setGravity(Gravity.CENTER);
@@ -60,6 +62,19 @@ public final class MainActivity extends Activity {
         buttonParams.topMargin = dp(42);
         root.addView(enable, buttonParams);
         enable.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)));
+
+        Button microphone = new Button(this);
+        microphone.setText("ALLOW MICROPHONE FOR VOICE TYPING");
+        microphone.setTextColor(Color.rgb(24, 215, 160));
+        microphone.setAllCaps(false);
+        microphone.setBackgroundColor(Color.TRANSPARENT);
+        root.addView(microphone, new LinearLayout.LayoutParams(-1, dp(54)));
+        microphone.setOnClickListener(v -> {
+            if (android.os.Build.VERSION.SDK_INT >= 23 &&
+                    checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 40);
+            }
+        });
 
         Button choose = new Button(this);
         choose.setText("SWITCH TO RAUFT");
