@@ -92,7 +92,7 @@ public final class RauftInputMethodService extends InputMethodService {
         TextView shift = key("⇧", 20);
         shift.setOnClickListener(v -> {
             shifted = !shifted;
-            v.setTextColor(shifted ? Color.rgb(24, 215, 160) : TEXT);
+            ((TextView) v).setTextColor(shifted ? Color.rgb(24, 215, 160) : TEXT);
         });
         row.addView(shift, cellParams(1.2f, 50));
         for (String letter : "zxcvbnm".split("")) {
